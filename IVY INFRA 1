@@ -1,0 +1,195 @@
+ivy-infra/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx                 # Home
+│   ├── about/page.tsx
+│   ├── properties/page.tsx
+│   ├── properties/[slug]/page.tsx
+│   ├── services/page.tsx
+│   ├── contact/page.tsx
+│
+├── components/
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── Hero.tsx
+│   ├── PropertyCard.tsx
+│   ├── CTA.tsx
+│
+├── data/
+│   └── properties.ts
+│
+├── public/
+│   └── images/
+│
+├── tailwind.config.js
+├── globals.css
+├── package.json
+└── next.config.js
+npx create-next-app ivy-infra
+cd ivy-infra
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+// tailwind.config.js
+module.exports = {
+  content: ["./app/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        primary: "#0F2A1D",   // Deep Ivy Green
+        charcoal: "#1F1F1F",
+        accent: "#C8A951",    // Soft Gold
+      },
+    },
+  },
+  plugins: [],
+}
+/* globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-white text-charcoal;
+}
+// app/layout.tsx
+import "./globals.css"
+import Navbar from "@/components/Navbar"
+import Footer from "@/components/Footer"
+
+export const metadata = {
+  title: "IVY INFRA | Premium Real Estate & Infrastructure",
+  description: "IVY INFRA – Building Trust. Creating Value.",
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  )
+}
+// components/Navbar.tsx
+import Link from "next/link"
+
+export default function Navbar() {
+  return (
+    <nav className="flex justify-between items-center px-10 py-6 border-b">
+      <h1 className="text-2xl font-semibold text-primary">IVY INFRA</h1>
+      <div className="space-x-6">
+        <Link href="/">Home</Link>
+        <Link href="/about">About</Link>
+        <Link href="/properties">Properties</Link>
+        <Link href="/services">Services</Link>
+        <Link href="/contact" className="bg-primary text-white px-5 py-2 rounded">
+          Contact
+        </Link>
+      </div>
+    </nav>
+  )
+}
+// app/page.tsx
+import Hero from "@/components/Hero"
+import PropertyCard from "@/components/PropertyCard"
+import CTA from "@/components/CTA"
+import { properties } from "@/data/properties"
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+
+      <section className="px-10 py-20">
+        <h2 className="text-4xl font-semibold mb-10">Featured Properties</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {properties.slice(0,3).map(p => (
+            <PropertyCard key={p.slug} property={p} />
+          ))}
+        </div>
+      </section>
+
+      <CTA />
+    </>
+  )
+}
+// components/Hero.tsx
+export default function Hero() {
+  return (
+    <section className="h-[90vh] flex items-center px-10 bg-primary text-white">
+      <div className="max-w-3xl">
+        <h1 className="text-5xl font-bold leading-tight">
+          Building Trust. <br /> Creating Value.
+        </h1>
+        <p className="mt-6 text-lg">
+          Premium real estate & infrastructure solutions designed for growth and security.
+        </p>
+        <div className="mt-8 space-x-4">
+          <button className="bg-accent text-black px-6 py-3 rounded">
+            Explore Properties
+          </button>
+          <button className="border border-white px-6 py-3 rounded">
+            Contact Us
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+// components/PropertyCard.tsx
+import Link from "next/link"
+
+export default function PropertyCard({ property }: any) {
+  return (
+    <div className="border rounded-lg overflow-hidden hover:shadow-lg transition">
+      <div className="h-48 bg-gray-200"></div>
+      <div className="p-6">
+        <h3 className="text-xl font-semibold">{property.title}</h3>
+        <p className="text-sm text-gray-500">{property.location}</p>
+        <p className="mt-2 font-medium">{property.price}</p>
+        <Link href={`/properties/${property.slug}`} className="block mt-4 text-primary">
+          View Details →
+        </Link>
+      </div>
+    </div>
+  )
+}
+// data/properties.ts
+export const properties = [
+  {
+    slug: "luxury-villa",
+    title: "Luxury Villa",
+    location: "Prime Location",
+    price: "₹2.5 Cr",
+    type: "Residential",
+  },
+  {
+    slug: "commercial-space",
+    title: "Commercial Space",
+    location: "Business District",
+    price: "₹4 Cr",
+    type: "Commercial",
+  },
+]
+// components/CTA.tsx
+export default function CTA() {
+  return (
+    <section className="bg-charcoal text-white px-10 py-20 text-center">
+      <h2 className="text-4xl font-semibold">Let’s Build Your Future</h2>
+      <p className="mt-4">Connect with IVY INFRA for premium opportunities.</p>
+      <button className="mt-6 bg-accent text-black px-8 py-3 rounded">
+        Get In Touch
+      </button>
+    </section>
+  )
+}
+// components/Footer.tsx
+export default function Footer() {
+  return (
+    <footer className="px-10 py-10 border-t">
+      <p>© {new Date().getFullYear()} IVY INFRA. All Rights Reserved.</p>
+    </footer>
+  )
+}
